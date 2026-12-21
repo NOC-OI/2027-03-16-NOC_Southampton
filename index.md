@@ -298,8 +298,7 @@ address.
             {% if online == "false" %}
                 Previous experience with cloud computing or cloud-native formats is not required.
                 The workshop will be taught in Python, and participants should be familiar with loops, functions, NumPy, and xarray.
-                Participants must bring a laptop with internet access and the ability to connect to the NOC VPN or NOCstaff Wi-Fi.
-                Participants should also be comfortable using a command-line terminal and working with scientific data in formats such as NetCDF or GRIB.
+                Participants should also be comfortable using a command-line terminal and working with scientific data in formats such as NetCDF or GRIB. Participants must bring a laptop with internet access and the ability to connect to the NOC VPN or NOCstaff Wi-Fi.
             {% else %}
                 Participants must have access to a computer with a
                 Mac, Linux, or Windows operating system (not a tablet, Chromebook, etc.) that they have administrative privileges on.
