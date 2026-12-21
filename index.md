@@ -115,19 +115,19 @@ displayed if the 'eventbrite' field in the header is not set.
 
 <p id="about-this-workshop">
   <strong>About this workshop:</strong>
-  This Software Carpentry course is an introductory course covering using the Unix command line shell, Programming in Python and Version Control with Git. Learners are not expected to have any prior knowledge of these topics. 
-  It will be possible to only attend part(s) of this workshop - for example, to come to the Git section but not the other two. If you would like to do this, there should be a section on the sign up form to indicate this. Please do also feel free to email us about it. We will send around more detailed timings on when each section will be nearer the time. 
-  If you have any questions, please get in touch with us. 
+  This course covers the complete workflow for modernizing n-dimensional scientific data used in oceanography, climate, and meteorology.
+  Participants will learn how to migrate data from traditional formats, such as NetCDF, to cloud-native formats such as Zarr and VirtualiZarr,
+  enabling efficient and scalable access to multi-terabyte datasets.
+  The course covers the full data pipeline, including object storage strategies,
+  data conversion, parallel processing using tools such as Dask,
+  and efficient cloud-based data access and visualization.
+  By the end of the course, participants will have a practical understanding of how to build modern,
+  scalable, and reproducible workflows for analyzing large volumes of environmental data.
 </p>
 
 <p id="course-notes">
   <strong>Course Notes:</strong>
-  You can find links to the course notes for these topics below:
-  <ul>
-    <li><a href="https://swcarpentry.github.io/shell-novice/">Shell</a></li>
-    <li><a href="https://noc-oi.github.io/python-novice-esces/">Python</a></li>
-    <li><a href="https://noc-oi.github.io/git-novice/">Git</a></li>
-  </ul>
+  Course materials, including examples and notebooks, are available in this link: <a href="https://noc-oi.github.io/cloud-native-geoscience-course/">https://noc-oi.github.io/cloud-native-geoscience-course/</a>.
 </p>
 
 {% comment %}
@@ -146,7 +146,7 @@ Edit the general explanatory paragraph below if you want to change the pitch.
             <p>
             <strong><a href="https://carpentries.org">The Carpentries</a></strong> project comprises the
             <a href="{{site.dc_site}}">Data Carpentry</a>,
-            <a href="{{site.hpcc_site}}">High-Performance Computing Carpentry</a>,  
+            <a href="{{site.hpcc_site}}">High-Performance Computing Carpentry</a>,
             <a href="{{site.lc_site}}">Library Carpentry</a>, and
             <a href="{{site.swc_site}}">Software Carpentry</a>
              communities of Instructors, Trainers, Maintainers, helpers, and supporters who share a mission to teach foundational computational and data science skills to researchers.
@@ -246,7 +246,7 @@ address.
     <div class="row">
         <dt class="col-sm-2 col-md-2 py-2 px-3 bg-body-light text-body-secondary fw-bold">Where</dt>
         <dd class="col py-2 px-3 mx-0 mb-0">
-            {% if page.latitude and page.longitude and online == "false" %}    
+            {% if page.latitude and page.longitude and online == "false" %}
                 {{page.address}}.
                 Get directions with
                 <a href="//www.openstreetmap.org/?mlat={{page.latitude}}&mlon={{page.longitude}}&zoom=16">OpenStreetMap</a>
@@ -267,7 +267,7 @@ address.
                         This training will take place online.
                         The instructors will provide you with the information you will need to connect to this meeting.
                     </p>
-                {% endif %}        
+                {% endif %}
         </dd>
     </div>
     <div class="row">
@@ -283,7 +283,7 @@ address.
                     {{page.humandate}}; {{page.humantime}}
                     {% include workshop_calendar.html %}
                 </p>
-            {% endif %}    
+            {% endif %}
         </dd>
     </div>
     <div class="row">
@@ -296,16 +296,33 @@ address.
             {% endcomment %}
             <p id="requirements">
             {% if online == "false" %}
-                Participants must bring a laptop which can connect to the NOC VPN or NOCstaff wifi.
+                Previous experience with cloud computing or cloud-native formats is not required.
+                The workshop will be taught in Python, and participants should be familiar with loops, functions, NumPy, and xarray.
+                Participants must bring a laptop with internet access and the ability to connect to the NOC VPN or NOCstaff Wi-Fi.
+                Participants should also be comfortable using a command-line terminal and working with scientific data in formats such as NetCDF or GRIB.
             {% else %}
                 Participants must have access to a computer with a
                 Mac, Linux, or Windows operating system (not a tablet, Chromebook, etc.) that they have administrative privileges on.
+                Previous experience with cloud computing or cloud-native formats is not required.
+                The workshop will be taught in Python, and participants should be familiar with loops, functions, NumPy, and xarray.
+                Participants should be comfortable using a command-line terminal and working with scientific data in formats such as NetCDF or GRIB.
             {% endif %}
+            </p>
+            <p>
+                <strong>Preparation material:</strong>
+                We recommend reviewing the
+                <a href="https://noc-oi.github.io/prep-work-cloud-native-geoscience-course/">preparation materials</a>
+                before the workshop, including the introductory sections on:
+            </p>
+            <ul>
+                <li>Using the shell to run commands in a terminal;</li>
+                <li>Version control with Git;</li>
+                <li>Working with multidimensional scientific data in Python using xarray.</li>
+            </ul>
             {% comment %}
             They should have a few specific software packages installed (listed <a href="#setup">below</a>).
             {% endcomment %}
-            </p>
-        </dd>  
+        </dd>
     </div>
     <div class="row">
         <dt class="col-sm-2 col-md-2 py-2 px-3 bg-body-light text-body-secondary fw-bold">Accessibility</dt>
@@ -317,14 +334,14 @@ address.
             {% endcomment %}
 
             <p id="accessibility">
-            We are committed to making this workshop accessible to everybody. 
+            We are committed to making this workshop accessible to everybody.
             </p>
             <p>
-            We are dedicated to providing a positive and accessible learning environment for all. 
-            We do not require participants to provide documentation of disabilities or disclose any unnecessary personal information. 
-            However, we do want to help create an inclusive, accessible experience for all participants. 
+            We are dedicated to providing a positive and accessible learning environment for all.
+            We do not require participants to provide documentation of disabilities or disclose any unnecessary personal information.
+            However, we do want to help create an inclusive, accessible experience for all participants.
             We encourage you to share any information that would be helpful to make your Carpentries experience accessible.
-            To request accessibility support for this workshop, please fill out the 
+            To request accessibility support for this workshop, please fill out the
             <a href="https://carpentries.typeform.com/to/B2OSYaD0">accessibility support request form</a>.
             If you have questions or need assistance with the accessibility support form please <a href="mailto:team@carpentries.org">email us</a>.
             </p>
@@ -378,21 +395,32 @@ address.
             </p>
         </dd>
     </div>
-    
+
     <div class="row">
         <dt class="col-sm-2 col-md-2 py-2 px-3 bg-body-light text-body-secondary fw-bold">Workshop FAQ</dt>
         <dd class="col py-2 px-3 mx-0 mb-0">
             <p id="workshops-faq">
-            For answers to frequently asked questions about workshops,
+            <strong>Do I need experience with cloud computing?</strong>
+            No. The workshop introduces cloud computing and cloud-native formats from the beginning.
+            Familiarity with Python, including loops, functions, NumPy, and xarray, is mandatory.
+            </p>
+            <p>
+            <strong>Do I need to install software?</strong>
+            No. We are going to use the Data Science Platform (DSP) at the National Oceanography Centre or JASMIN, which has all the software we need pre-installed.
+            In-person participants should bring a laptop that can connect to the NOC network.
+            Remote participants should have a laptop with internet access and the ability to connect to the NOC VPN.
+            </p>
+            <p>
+            For more answers to general questions about workshops,
             refer to <a href="https://carpentries.org/workshops/workshops-faq">the Carpentries Workshop FAQ</a>.
-            </p>    
+            </p>
         </dd>
     </div>
 
     <!-- <div class="row">
         <dt class="col-sm-2 col-md-2 py-2 px-3 bg-body-light text-body-secondary fw-bold">Accessibility</dt>
         <dd class="col py-2 px-3 mx-0 mb-0">
-        
+
         </dd>
     </div> -->
 
