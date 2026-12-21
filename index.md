@@ -99,7 +99,8 @@ displayed if the 'eventbrite' field in the header is not set.
 {% endcomment %}
 
 {% if page.eventbrite %}
-<strong>Some adblockers block the registration window. If you do not see the registration box below, please check your adblocker settings.</strong>
+<strong>Some adblockers block the registration window. If you do not see the
+  registration box below, please go directly to the <a href="https://www.eventbrite.co.uk/e/introduction-to-shell-python-and-git-tickets-2001042767785">registration page.</a></strong>
 <div id="eventbrite-widget-container"></div>
 <script src="https://www.eventbrite.com/static/widgets/eb_widgets.js"></script>
 <script type="text/javascript">
@@ -112,6 +113,22 @@ displayed if the 'eventbrite' field in the header is not set.
 </script>
 {% endif %}
 
+<p id="about-this-workshop">
+  <strong>About this workshop:</strong>
+  This Software Carpentry course is an introductory course covering using the Unix command line shell, Programming in Python and Version Control with Git. Learners are not expected to have any prior knowledge of these topics. 
+  It will be possible to only attend part(s) of this workshop - for example, to come to the Git section but not the other two. If you would like to do this, there should be a section on the sign up form to indicate this. Please do also feel free to email us about it. We will send around more detailed timings on when each section will be nearer the time. 
+  If you have any questions, please get in touch with us. 
+</p>
+
+<p id="course-notes">
+  <strong>Course Notes:</strong>
+  You can find links to the course notes for these topics below:
+  <ul>
+    <li><a href="https://swcarpentry.github.io/shell-novice/">Shell</a></li>
+    <li><a href="https://noc-oi.github.io/python-novice-esces/">Python</a></li>
+    <li><a href="https://noc-oi.github.io/git-novice/">Git</a></li>
+  </ul>
+</p>
 
 {% comment %}
 INTRODUCTION
@@ -184,7 +201,6 @@ Edit the general explanatory paragraph below if you want to change the pitch.
 This is a pilot workshop, testing out a lesson that is still under development. The lesson authors would appreciate any feedback you can give them about the lesson content and suggestions for how it could be further improved.
 {% endif %}
 
-
 {% comment %}
 LOCATION
 
@@ -215,11 +231,16 @@ address.
 
             Explain who your audience is.  (In particular, tell readers if the
             workshop is only open to people from a particular institution.
-            {% endcomment %}
+
             {% assign who_file = site.carpentry | append: '/who.html' %}
             {% if isOfficial %}
             {% include {{ who_file }} %}
-            {% endif %}    
+            {% endif %}
+            {% endcomment %}
+            <p id="who">
+            This workshop is open to all staff and students from the National Oceanography Centre. Limited numbers are available for other organisations who collaborate with the National Oceanography Centre.
+
+            </p>
         </dd>
     </div>
     <div class="row">
@@ -275,13 +296,14 @@ address.
             {% endcomment %}
             <p id="requirements">
             {% if online == "false" %}
-                Participants must bring a laptop with a
-                Mac, Linux, or Windows operating system (not a tablet, Chromebook, etc.) that they have administrative privileges on.
+                Participants must bring a laptop which can connect to the NOC VPN or NOCstaff wifi.
             {% else %}
                 Participants must have access to a computer with a
                 Mac, Linux, or Windows operating system (not a tablet, Chromebook, etc.) that they have administrative privileges on.
             {% endif %}
+            {% comment %}
             They should have a few specific software packages installed (listed <a href="#setup">below</a>).
+            {% endcomment %}
             </p>
         </dd>  
     </div>
@@ -296,14 +318,6 @@ address.
 
             <p id="accessibility">
             We are committed to making this workshop accessible to everybody. 
-            {% if online == "false" %}
-                The workshop organizers have checked that:
-                <br/>
-                <ul>
-                    <li>The room is wheelchair / scooter accessible.</li>
-                    <li>Accessible restrooms are available.</li>
-                </ul>
-            {% endif %}
             </p>
             <p>
             We are dedicated to providing a positive and accessible learning environment for all. 
@@ -332,7 +346,7 @@ address.
             <p id="recordings">
             Carpentries workshops are designed to be interactive rather than lecture-based, with lessons that build upon one another.
             To foster a positive online learning environment, we strongly recommend that participants join in real time.
-            As a result, workshop recordings are not recommended and may not be available to learners.
+            We aim to record workshops, but cannot guarantee this and so recordings may not be available to learners.
             </p>
         </dd>
     </div>
@@ -400,9 +414,10 @@ Edit the text to match who can attend the workshop. For instance:
 - If you are interested in attending this workshop, contact me@example.com
   for more information
 
+
 <p id="who-can-attend">
     <strong>Who can attend?:</strong>
-    This workshop is open to ....
+    This workshop is open to all staff and students from the National Oceanography Centre. Limited numbers are available for other organisations who collaborate with the National Oceanography Centre.
 </p>
 {% endcomment %}
 
@@ -507,7 +522,7 @@ rows to the table if you wish to break down the schedule
 further. To use this custom schedule here, replace the block
 of code below the Schedule `<h2>` header below with
 `{% include custom-schedule.html %}`.
-{% endcomment %}
+
 
 <div class="card mb-2">
   <h5 class="card-header">Schedule</h5>
@@ -531,7 +546,7 @@ of code below the Schedule `<h2>` header below with
     {% endif %}
   </div>
 </div>
-
+{% endcomment %}
 <hr/>
 
 
@@ -545,7 +560,7 @@ and end easier to find.
 This is the other place where people frequently make mistakes, so
 please preview your site before committing, and make sure to run
 'tools/check' as well.
-{% endcomment %}
+
 
 <h2 id="setup">Setup</h2>
 <p>
@@ -567,7 +582,7 @@ please preview your site before committing, and make sure to run
   <a href="{{site.swc_github}}/workshop-template/wiki/Configuration-Problems-and-Solutions">Configuration Problems and Solutions wiki page</a>.
 </p>
 
-
+{% endcomment %}
 {% comment %}
 For online workshops, the section below provides:
 - installation instructions for the Zoom client
@@ -583,7 +598,7 @@ If you do not use Zoom for your online workshop, edit the file `_includes/instal
 
 {% comment %}
 These are the installation instructions for the tools used during the workshop.
-{% endcomment %}
+
 
 {% assign setup_file = site.carpentry | append: '/setup.html' %}
 {% if isOfficial %}
@@ -591,3 +606,4 @@ These are the installation instructions for the tools used during the workshop.
 {% elsif site.carpentry == "incubator" %}
   Please check the "Setup" page of <a href="{{site.incubator_lesson_site}}">the lesson homepage</a> for instructions to follow to obtain the software and data you will need to follow the lesson.
 {% endif %}
+{% endcomment %}
