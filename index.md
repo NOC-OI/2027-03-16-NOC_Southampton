@@ -100,7 +100,7 @@ displayed if the 'eventbrite' field in the header is not set.
 
 {% if page.eventbrite %}
 <strong>Some adblockers block the registration window. If you do not see the
-  registration box below, please go directly to the <a href="https://www.eventbrite.co.uk/e/introduction-to-shell-python-and-git-tickets-2001042767785">registration page.</a></strong>
+  registration box below, please go directly to the <a href="https://www.eventbrite.com/e/cloud-native-geoscience-data-workflows-tickets-2007564686018">registration page.</a></strong>
 <div id="eventbrite-widget-container"></div>
 <script src="https://www.eventbrite.com/static/widgets/eb_widgets.js"></script>
 <script type="text/javascript">
